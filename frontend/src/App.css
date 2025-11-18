@@ -1,0 +1,161 @@
+.api-error-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  box-shadow: 0 4px 20px rgba(220, 38, 38, 0.3);
+  animation: slideDown 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.api-error-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: white;
+}
+
+.api-error-content .error-icon {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.api-error-content .error-text {
+  flex: 1;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.api-error-content .error-close {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+  line-height: 1;
+  padding: 0;
+}
+
+.api-error-content .error-close:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+.app {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 20px 60px 20px;
+}
+
+.app-content {
+  display: flex;
+  flex-direction: row;
+  gap: 0;
+  align-items: flex-start;
+  position: relative;
+}
+
+.app-content::after {
+  content: "";
+  position: absolute;
+  left: 380px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    #dee2e6 10%,
+    #dee2e6 90%,
+    transparent 100%
+  );
+  z-index: 1;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .app {
+    padding: 60px 20px 60px 20px;
+  }
+
+  .app-content {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .api-error-content {
+    padding: 14px 16px;
+  }
+
+  .api-error-content .error-text {
+    font-size: 0.9rem;
+  }
+
+  .app {
+    padding: 55px 20px 50px 20px;
+  }
+
+  .app-content {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .app-content::after {
+    display: none;
+  }
+}
+
+/* Small tablet and large mobile */
+@media (max-width: 640px) {
+  .app {
+    padding: 50px 15px 45px 15px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .app {
+    padding: 50px 15px 40px 15px;
+  }
+
+  .app-content {
+    gap: 20px;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 360px) {
+  .app {
+    padding: 45px 12px 35px 12px;
+  }
+
+  .app-content {
+    gap: 18px;
+  }
+}
